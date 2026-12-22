@@ -6,75 +6,120 @@
 <style>
 :root{--teal:#0d5147;--deep:#073c35;--green:#68a94c;--sage:#eaf1e3;--cream:#fbfaf6;--ink:#183b35;--muted:#68736e;--line:#e8e7df;--card:#fffefa}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-header{padding:20px max(18px,calc((100vw - 960px)/2));background:linear-gradient(120deg,#f9faf3,#eaf1e3);border-bottom:1px solid var(--line)}
+header{padding:18px max(18px,calc((100vw - 960px)/2));background:linear-gradient(120deg,#f9faf3,#eaf1e3);border-bottom:1px solid var(--line)}
 .brand{font-size:23px;font-weight:800;color:var(--deep);display:flex;align-items:center;gap:9px}.brandmark{display:grid;place-items:center;width:35px;height:35px;background:var(--green);color:white;border-radius:12px}
 header p{margin:4px 0 0;color:var(--muted)}main{max-width:960px;margin:auto;padding:18px 16px 90px}.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 14px;position:sticky;top:0;background:var(--cream);z-index:2}.tabs button{white-space:nowrap;border:0;border-radius:22px;padding:11px 15px;background:#f0f0e8;color:var(--ink);font-weight:650}.tabs button.active{background:var(--teal);color:white}
 h1{font-size:28px;margin:10px 0 2px;color:var(--deep)}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0}.sub{color:var(--muted);margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 4px 14px #173d3510;margin-bottom:12px}.hero{background:linear-gradient(135deg,#e9f2e3,#f8faf3);border:0}.big{font-size:38px;font-weight:800;color:var(--deep);line-height:1.1}.muted{color:var(--muted)}.pill{display:inline-block;background:var(--sage);padding:5px 10px;border-radius:20px;font-size:12px;color:var(--teal);font-weight:700}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.metric{font-weight:750;font-size:20px}.bar{height:10px;background:#dce5d9;border-radius:9px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:var(--green);border-radius:9px}
 label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px;color:#40534d}input,select{width:100%;padding:11px 12px;border:1px solid #d9ded6;border-radius:11px;background:white;font:inherit;color:var(--ink)}button.primary{background:var(--teal);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700}button.secondary{background:var(--sage);color:var(--teal);border:0;border-radius:12px;padding:10px 13px;font-weight:700}button.danger{background:#f8e9e5;color:#914a3e;border:0;border-radius:10px;padding:7px 10px}
-.listitem{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border-bottom:0}.listitem small{display:block;color:var(--muted)}.cal{font-weight:800;color:var(--teal);white-space:nowrap}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:8px}.switch{display:flex;gap:8px}.switch button{flex:1}.chart{height:115px;display:flex;align-items:end;gap:8px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.chart i{flex:1;background:linear-gradient(#75b15b,#d8e8ce);border-radius:7px 7px 0 0;min-height:8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;border-top:1px solid var(--line);padding:9px 16px;text-align:center;color:var(--muted);font-size:12px;backdrop-filter:blur(8px)}
+.listitem{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}.listitem:last-child{border-bottom:0}.listitem small{display:block;color:var(--muted)}.cal{font-weight:800;color:var(--teal);white-space:nowrap}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:8px}.chart{height:115px;display:flex;align-items:end;gap:8px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.chart i{flex:1;background:linear-gradient(#75b15b,#d8e8ce);border-radius:7px 7px 0 0;min-height:8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;border-top:1px solid var(--line);padding:9px 16px;text-align:center;color:var(--muted);font-size:12px;backdrop-filter:blur(8px)}
+.auth{max-width:440px;margin:36px auto;padding:20px}.status{padding:10px 12px;border-radius:10px;background:#eef3e9;color:#315a3d;margin:10px 0}.error{background:#faece8;color:#8a382c}.actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:620px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.big{font-size:32px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
-</style></head>
+</style>
+</head>
 <body>
 <header><div class="brand"><span class="brandmark">⌂</span>HomeCal</div><p>Simple tracking. Shared goals.</p></header>
 <main>
+<section id="authview" class="auth card">
+<h1>Welcome to HomeCal</h1><p class="sub">Sign in to your household account.</p>
+<div id="authmessage" class="status hidden"></div>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<div class="actions" style="margin-top:14px"><button class="primary" onclick="signIn()">Sign in</button><button class="secondary" onclick="signUp()">Create account</button></div>
+<p class="note">Use the email and password created for your HomeCal Supabase account. If email confirmation is enabled, confirm the message before signing in.</p>
+</section>
+<section id="appview" class="hidden">
+<div class="row" style="margin-bottom:10px"><span class="pill" id="signedin"></span><button class="secondary" onclick="signOut()">Sign out</button></div>
+<div id="householdsetup" class="card hidden"><h2>Set up your household</h2><p class="muted">Create a household once, then have the other person join using its invite code.</p><label>Household name</label><input id="householdname" value="Grasmick Household"><button class="primary" style="margin-top:10px" onclick="createHousehold()">Create household</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>Join with invite code</label><input id="invitecode" placeholder="Paste household invite code"><button class="secondary" style="margin-top:10px" onclick="joinHousehold()">Join household</button><div id="housemessage" class="note"></div></div>
+<div id="householdinfo" class="card hidden"><div class="row"><div><b id="householdtitle">Household</b><div class="note">Shared food and workout libraries</div></div><button class="secondary" onclick="copyInvite()">Copy invite code</button></div><div class="note" id="invitehint"></div></div>
 <nav class="tabs" id="tabs"><button class="active" data-page="today">Today</button><button data-page="food">Food</button><button data-page="workouts">Workouts</button><button data-page="progress">Progress</button><button data-page="profile">Profile</button></nav>
-<section id="today" class="page">
-<h1>Today</h1><p class="sub">Your daily calorie snapshot.</p>
-<div class="card hero"><div class="row"><div><div class="muted">Calories remaining</div><div class="big" id="remaining">2,050</div></div><span class="pill" id="daylabel">TODAY</span></div><div class="bar"><span id="progressbar" style="width:0%"></span></div><div class="row"><span>Food <b id="foodtotal">0</b> cal</span><span>Exercise <b id="exercisetotal">0</b> cal</span><span>Goal <b id="goalval">2,050</b></span></div></div>
-<div class="grid"><div class="card"><div class="muted">Current weight</div><div class="metric" id="weightnow">226 lb</div></div><div class="card"><div class="muted">Goal weight</div><div class="metric" id="weightgoal">200 lb</div></div></div>
+<section id="today" class="page"><h1>Today</h1><p class="sub">Your daily calorie snapshot.</p>
+<div class="card hero"><div class="row"><div><div class="muted">Calories remaining</div><div class="big" id="remaining">—</div></div><span class="pill">TODAY</span></div><div class="bar"><span id="progressbar" style="width:0%"></span></div><div class="row"><span>Food <b id="foodtotal">0</b> cal</span><span>Exercise <b id="exercisetotal">0</b> cal</span><span>Goal <b id="goalval">—</b></span></div></div>
+<div class="grid"><div class="card"><div class="muted">Current weight</div><div class="metric" id="weightnow">—</div></div><div class="card"><div class="muted">Goal weight</div><div class="metric" id="weightgoal">—</div></div></div>
 <div class="card"><h2>Today's food</h2><div id="todayfood"></div><button class="secondary" onclick="show('food')">＋ Add food</button></div>
-<div class="card"><h2>Today's activity</h2><div id="todayworkouts"></div><button class="secondary" onclick="show('workouts')">＋ Add workout</button></div>
-</section>
-<section id="food" class="page hidden"><h1>Food</h1><p class="sub">Log meals, search common foods, and save favorites.</p>
-<div class="card"><h2>Find food</h2><input id="foodsearch" placeholder="Search e.g. glazed donut, banana, oatmeal" oninput="searchFoods()"><div id="foodresults"></div><p class="note">Generic values are starter estimates. Verify serving size and calories against packaging when possible.</p></div>
-<div class="card"><h2>Add food manually</h2><div class="formgrid"><div class="wide"><label>Food name</label><input id="fname" placeholder="e.g. Turkey sandwich"></div><div><label>Calories per serving</label><input id="fcal" type="number" min="0" placeholder="410"></div><div><label>Meal</label><select id="fmeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div><label>Serving description</label><input id="fserv" placeholder="1 sandwich"></div><div><label>Profile</label><select id="fprofile"></select></div></div><p><button class="primary" onclick="addFood()">Add to diary + library</button></p></div>
-<div class="card"><h2>Shared food library</h2><div id="foodlibrary"></div></div>
-</section>
+<div class="card"><h2>Today's activity</h2><div id="todayworkouts"></div><button class="secondary" onclick="show('workouts')">＋ Add workout</button></div></section>
+<section id="food" class="page hidden"><h1>Food</h1><p class="sub">Log meals and use your shared food library.</p>
+<div class="card"><h2>Add food</h2><div class="formgrid"><div class="wide"><label>Food name</label><input id="fname" placeholder="e.g. Meatloaf"></div><div><label>Calories</label><input id="fcal" type="number" min="0" placeholder="350"></div><div><label>Meal</label><select id="fmeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div><label>Serving description</label><input id="fserv" placeholder="6 oz"></div><div><label>Quantity</label><input id="fqty" type="number" step=".25" value="1"></div></div><button class="primary" style="margin-top:12px" onclick="addFood()">Log food + save to library</button></div>
+<div class="card"><h2>Shared food library</h2><div id="foodlibrary"></div></div></section>
 <section id="workouts" class="page hidden"><h1>Workouts</h1><p class="sub">Track activity and estimated calories burned.</p>
-<div class="card"><h2>Log workout</h2><div class="formgrid"><div class="wide"><label>Activity</label><input id="wname" placeholder="Outdoor walk"></div><div><label>Duration (minutes)</label><input id="wmins" type="number" value="30"></div><div><label>Calories burned</label><input id="wcal" type="number" placeholder="250"></div><div><label>Distance (optional)</label><input id="wdist" placeholder="2 miles"></div><div><label>Profile</label><select id="wprofile"></select></div></div><p><button class="primary" onclick="addWorkout()">Log workout + save activity</button></p><p class="note">Calorie estimates are approximate. Enter a value from your watch or device when available.</p></div>
-<div class="card"><h2>Shared workout library</h2><div id="workoutlibrary"></div></div><div class="card"><h2>Workout history</h2><div id="workouthistory"></div></div>
+<div class="card"><h2>Log workout</h2><div class="formgrid"><div class="wide"><label>Activity</label><input id="wname" placeholder="Outdoor walk"></div><div><label>Duration (minutes)</label><input id="wmins" type="number" value="30"></div><div><label>Calories burned</label><input id="wcal" type="number" placeholder="200"></div><div><label>Distance (optional)</label><input id="wdist" placeholder="2 miles"></div></div><button class="primary" style="margin-top:12px" onclick="addWorkout()">Log workout + save activity</button></div>
+<div class="card"><h2>Shared workout library</h2><div id="workoutlibrary"></div></div><div class="card"><h2>Workout history</h2><div id="workouthistory"></div></div></section>
+<section id="progress" class="page hidden"><h1>Progress</h1><p class="sub">Your personal weight history.</p>
+<div class="card"><h2>Log a weigh-in</h2><label>Weight (lb)</label><input id="newweight" type="number" step=".1" placeholder="226"><button class="primary" style="margin-top:12px" onclick="addWeight()">Save weigh-in</button></div>
+<div class="card"><div class="row"><h2>Weight trend</h2><span class="pill" id="weightchange">Starting point</span></div><div class="chart" id="weightchart"></div><div id="weighthistory" class="note"></div></div></section>
+<section id="profile" class="page hidden"><h1>Profile</h1><p class="sub">Your personal settings.</p>
+<div class="card"><h2>Profile details</h2><div class="formgrid"><div><label>Name</label><input id="pname"></div><div><label>Age</label><input id="page" type="number"></div><div><label>Height (inches)</label><input id="pheight" type="number"></div><div><label>Current weight (lb)</label><input id="pweight" type="number" step=".1"></div><div><label>Starting weight (lb)</label><input id="pstart" type="number" step=".1"></div><div><label>Goal weight (lb)</label><input id="pgoal" type="number" step=".1"></div><div><label>Daily calorie target</label><input id="ptarget" type="number"></div></div><button class="primary" style="margin-top:12px" onclick="saveProfile()">Save profile</button><p class="note">Cody's starting weight is set to 226 lb. Calorie target is a user-editable estimate, not medical advice.</p></div>
 </section>
-<section id="progress" class="page hidden"><h1>Progress</h1><p class="sub">Weight history and household trends.</p>
-<div class="card"><h2>Log a weigh-in</h2><div class="formgrid"><div><label>Weight (lb)</label><input id="newweight" type="number" step=".1" placeholder="226"></div><div><label>Profile</label><select id="pweightprofile"></select></div></div><p><button class="primary" onclick="addWeight()">Save weigh-in</button></p></div>
-<div class="card"><div class="row"><h2>Weight trend</h2><span class="pill" id="weightchange">Starting point</span></div><div class="chart" id="weightchart"></div><div id="weighthistory" class="note"></div></div>
 </section>
-<section id="profile" class="page hidden"><h1>Profiles</h1><p class="sub">Household settings and shared libraries.</p>
-<div class="card"><h2>Active profile</h2><select id="activeprofile" onchange="switchProfile()"></select><p class="note">This MVP keeps profiles on this device. Separate logins and cloud syncing are part of the next backend stage.</p></div>
-<div class="card"><h2>Profile details</h2><div class="formgrid"><div><label>Name</label><input id="pname"></div><div><label>Age</label><input id="page" type="number"></div><div><label>Height (inches)</label><input id="pheight" type="number"></div><div><label>Current weight (lb)</label><input id="pweight" type="number"></div><div><label>Goal weight (lb)</label><input id="pgoal" type="number"></div><div><label>Daily calorie target</label><input id="ptarget" type="number"></div></div><p><button class="primary" onclick="saveProfile()">Save profile</button></p></div>
-<div class="card"><h2>Household libraries</h2><div class="listitem"><span>Shared foods and meals</span><span class="pill" id="foodcount">0 items</span></div><div class="listitem"><span>Shared workout activities</span><span class="pill" id="workoutcount">0 activities</span></div></div>
-</section>
-</main><div class="bottom">HomeCal MVP · Data saved locally in this browser</div>
+</main><div class="bottom">HomeCal · Private tracking with Supabase cloud storage</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const today=()=>new Date().toISOString().slice(0,10);
-const seed={profiles:[{name:"Cody",age:42,height:72,weight:226,goal:200,target:2050},{name:"Wife",age:"",height:"",weight:"",goal:"",target:1800}],active:0,foods:[["Glazed donut",260,"1 medium donut","Generic estimate"],["Banana",105,"1 medium banana","Generic estimate"],["Large egg",72,"1 large egg","Generic estimate"],["Cooked oatmeal",154,"1 cup","Generic estimate"],["Chicken breast",187,"3 oz cooked","Generic estimate"],["White rice",205,"1 cup cooked","Generic estimate"],["Turkey sandwich",410,"1 sandwich","User library"],["Greek yogurt",130,"1 cup","Generic estimate"],["Apple",95,"1 medium apple","Generic estimate"]].map((x,i)=>({id:i+1,name:x[0],cal:x[1],serv:x[2],source:x[3]})),workouts:[{name:"Outdoor walk",cal:250,mins:30},{name:"Treadmill walk",cal:260,mins:30},{name:"Jogging",cal:380,mins:30},{name:"Dance class",cal:410,mins:45},{name:"Weight training",cal:180,mins:30}],foodlog:[],worklog:[],weights:[{date:today(),weight:226,profile:0}]};
-let db=JSON.parse(localStorage.getItem("homecal_db")||"null")||seed;
-const save=()=>{localStorage.setItem("homecal_db",JSON.stringify(db));render()};
-const active=()=>db.profiles[db.active];
-const logs=()=>db.foodlog.filter(x=>x.date===today()&&x.profile===db.active);
-const workouts=()=>db.worklog.filter(x=>x.date===today()&&x.profile===db.active);
-function show(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==p));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));render()}
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.page));
-function opts(){["fprofile","wprofile","pweightprofile","activeprofile"].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=db.profiles.map((p,i)=>`<option value="${i}" ${i===db.active?"selected":""}>${p.name||"Profile "+(i+1)}</option>`).join("")})}
-function addFoodFrom(f){db.foodlog.push({id:Date.now(),name:f.name,cal:Number(f.cal),meal:document.getElementById("fmeal").value,serv:f.serv||"1 serving",date:today(),profile:db.active});save()}
-function addFood(){let name=document.getElementById("fname").value.trim(),cal=Number(document.getElementById("fcal").value);if(!name||!cal)return alert("Enter a food name and calorie value.");let f={id:Date.now(),name,cal,serv:document.getElementById("fserv").value||"1 serving",source:"User library"};db.foods.unshift(f);db.foodlog.push({...f,meal:document.getElementById("fmeal").value,date:today(),profile:Number(document.getElementById("fprofile").value)});save();document.getElementById("fname").value="";document.getElementById("fcal").value=""}
-function searchFoods(){let q=document.getElementById("foodsearch").value.toLowerCase();let found=db.foods.filter(f=>f.name.toLowerCase().includes(q));document.getElementById("foodresults").innerHTML=found.slice(0,12).map(f=>`<div class="listitem"><div><b>${f.name}</b><small>${f.serv} · ${f.source}</small></div><span class="cal">${f.cal} cal</span><button class="secondary" onclick="quickFood(${f.id})">Add</button></div>`).join("")||'<p class="muted">No match. Add it manually below.</p>'}
-function quickFood(id){let f=db.foods.find(x=>x.id===id);addFoodFrom(f)}
-function addWorkout(){let name=document.getElementById("wname").value.trim(),mins=Number(document.getElementById("wmins").value),cal=Number(document.getElementById("wcal").value);if(!name||!mins||!cal)return alert("Enter activity, duration, and calories.");db.worklog.unshift({id:Date.now(),name,mins,cal,dist:document.getElementById("wdist").value,date:today(),profile:Number(document.getElementById("wprofile").value)});if(!db.workouts.some(x=>x.name.toLowerCase()===name.toLowerCase()))db.workouts.unshift({name,mins,cal});save()}
-function addWeight(){let w=Number(document.getElementById("newweight").value),p=Number(document.getElementById("pweightprofile").value);if(!w)return;db.weights.push({date:today(),weight:w,profile:p});db.profiles[p].weight=w;save()}
-function switchProfile(){db.active=Number(document.getElementById("activeprofile").value);save()}
-function saveProfile(){let p=active();p.name=document.getElementById("pname").value;p.age=Number(document.getElementById("page").value)||"";p.height=Number(document.getElementById("pheight").value)||"";p.weight=Number(document.getElementById("pweight").value)||"";p.goal=Number(document.getElementById("pgoal").value)||"";p.target=Number(document.getElementById("ptarget").value)||1800;save()}
-function render(){opts();let p=active(),fl=logs(),wl=workouts(),fc=fl.reduce((a,x)=>a+x.cal,0),ec=wl.reduce((a,x)=>a+x.cal,0),remaining=p.target-fc+ec;document.getElementById("remaining").textContent=remaining.toLocaleString();document.getElementById("foodtotal").textContent=fc;document.getElementById("exercisetotal").textContent=ec;document.getElementById("goalval").textContent=p.target.toLocaleString();document.getElementById("progressbar").style.width=Math.min(100,fc/p.target*100)+"%";document.getElementById("weightnow").textContent=(p.weight||"—")+" lb";document.getElementById("weightgoal").textContent=(p.goal||"—")+" lb";
-document.getElementById("todayfood").innerHTML=fl.map(x=>`<div class="listitem"><span>${x.name}<small>${x.meal} · ${x.serv}</small></span><b class="cal">${x.cal} cal</b></div>`).join("")||'<p class="muted">No food logged yet.</p>';
-document.getElementById("todayworkouts").innerHTML=wl.map(x=>`<div class="listitem"><span>${x.name}<small>${x.mins} min ${x.dist||""}</small></span><b class="cal">+${x.cal} cal</b></div>`).join("")||'<p class="muted">No workouts logged yet.</p>';
-document.getElementById("foodlibrary").innerHTML=db.foods.map(x=>`<div class="listitem"><span>${x.name}<small>${x.serv}</small></span><b class="cal">${x.cal} cal</b></div>`).join("");
-document.getElementById("workoutlibrary").innerHTML=db.workouts.map(x=>`<div class="listitem"><span>${x.name}<small>${x.mins} min typical</small></span><b class="cal">${x.cal} cal</b><button class="secondary" onclick="useWorkout('${x.name.replace(/'/g,"")} ',${x.mins},${x.cal})">Use</button></div>`).join("");
-document.getElementById("workouthistory").innerHTML=db.worklog.filter(x=>x.profile===db.active).slice(0,20).map(x=>`<div class="listitem"><span>${x.name}<small>${x.date} · ${x.mins} min</small></span><b class="cal">${x.cal} cal</b></div>`).join("")||'<p class="muted">No workouts logged.</p>';
-document.getElementById("foodcount").textContent=db.foods.length+" items";document.getElementById("workoutcount").textContent=db.workouts.length+" activities";
-document.getElementById("pname").value=p.name||"";document.getElementById("page").value=p.age||"";document.getElementById("pheight").value=p.height||"";document.getElementById("pweight").value=p.weight||"";document.getElementById("pgoal").value=p.goal||"";document.getElementById("ptarget").value=p.target||1800;
-let ws=db.weights.filter(x=>x.profile===db.active).slice(-8);document.getElementById("weightchart").innerHTML=ws.map(x=>`<i title="${x.date}: ${x.weight} lb" style="height:${Math.max(10,Math.min(100,(x.weight-(Math.min(...ws.map(y=>y.weight))-5))*5))}%"></i>`).join("");document.getElementById("weighthistory").textContent=ws.map(x=>x.date+": "+x.weight+" lb").join(" · ");if(ws.length>1)document.getElementById("weightchange").textContent=(ws.at(-1).weight-ws[0].weight).toFixed(1)+" lb since first log";
+const SUPABASE_URL="https://auirgcruvtxjmapyenfw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_VR6P552-pL4INDxOzFWQVQ_jMwWK2x1";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let user=null, profile=null, household=null, foods=[], workouts=[], foodlogs=[], workoutlogs=[], weights=[];
+const today=()=>new Date().toLocaleDateString('en-CA');
+const el=id=>document.getElementById(id);
+function message(id,msg,bad=false){const x=el(id);x.textContent=msg;x.classList.remove('hidden');x.classList.toggle('error',bad)}
+function authMessage(msg,bad=false){message('authmessage',msg,bad)}
+async function signIn(){try{const {data,error}=await sb.auth.signInWithPassword({email:el('email').value.trim(),password:el('password').value});if(error)throw error;user=data.user;await boot()}catch(e){authMessage(e.message,true)}}
+async function signUp(){try{const {data,error}=await sb.auth.signUp({email:el('email').value.trim(),password:el('password').value});if(error)throw error;if(data.session){user=data.user;await boot()}else authMessage('Account created. Check your email to confirm, then sign in.')}catch(e){authMessage(e.message,true)}}
+async function signOut(){await sb.auth.signOut();user=null;el('appview').classList.add('hidden');el('authview').classList.remove('hidden')}
+async function boot(){el('authview').classList.add('hidden');el('appview').classList.remove('hidden');el('signedin').textContent=user.email;await loadData()}
+sb.auth.onAuthStateChange((event,session)=>{if(session&&!user){user=session.user;setTimeout(boot,0)}else if(!session){user=null;el('authview').classList.remove('hidden');el('appview').classList.add('hidden')}});
+async function loadData(){
+ try{
+  const [pr,hm]=await Promise.all([sb.from('profiles').select('*').eq('user_id',user.id).maybeSingle(),sb.from('household_members').select('household_id').eq('user_id',user.id)]);
+  if(pr.error)throw pr.error;if(hm.error)throw hm.error;
+  profile=pr.data;
+  if(!profile){const ins=await sb.from('profiles').insert({user_id:user.id,full_name:user.email.split('@')[0]}).select().single();if(ins.error)throw ins.error;profile=ins.data}
+  household=null;
+  if(hm.data.length){const h=await sb.from('households').select('*').eq('id',hm.data[0].household_id).single();if(h.error)throw h.error;household=h.data}
+  el('householdsetup').classList.toggle('hidden',!!household);el('householdinfo').classList.toggle('hidden',!household);
+  if(household){el('householdtitle').textContent=household.household_name;el('invitehint').textContent='Invite code: '+household.invite_code}
+  await refreshData();render();
+ }catch(e){alert('HomeCal could not load data: '+e.message)}
 }
-function useWorkout(n,m,c){document.getElementById("wname").value=n.trim();document.getElementById("wmins").value=m;document.getElementById("wcal").value=c;window.scrollTo({top:0,behavior:"smooth"})}
-render();searchFoods();
-</script></body></html>
+async function createHousehold(){try{const {data,error}=await sb.rpc('create_household',{p_name:el('householdname').value.trim()||'HomeCal Household'});if(error)throw error;await loadData();message('housemessage','Household created. Invite code: '+(household?.invite_code||''))}catch(e){message('housemessage',e.message,true)}}
+async function joinHousehold(){try{const code=el('invitecode').value.trim();const {error}=await sb.rpc('join_household',{p_invite_code:code});if(error)throw error;await loadData();message('housemessage','Joined household successfully.')}catch(e){message('housemessage',e.message,true)}}
+async function copyInvite(){if(household)await navigator.clipboard.writeText(household.invite_code);alert('Household invite code copied. Share it privately with your wife.')}
+async function refreshData(){
+ const [f,w,fl,wl,wt]=await Promise.all([
+  household?sb.from('foods').select('*').eq('household_id',household.id).order('created_at',{ascending:false}):Promise.resolve({data:[]}),
+  household?sb.from('workouts').select('*').eq('household_id',household.id).order('created_at',{ascending:false}):Promise.resolve({data:[]}),
+  sb.from('food_logs').select('*').eq('user_id',user.id).order('logged_at',{ascending:false}),
+  sb.from('workout_logs').select('*').eq('user_id',user.id).order('logged_at',{ascending:false}),
+  sb.from('weight_logs').select('*').eq('user_id',user.id).order('logged_at',{ascending:true})
+ ]);
+ for(const r of [f,w,fl,wl,wt])if(r.error)throw r.error;
+ foods=f.data||[];workouts=w.data||[];foodlogs=fl.data||[];workoutlogs=wl.data||[];weights=wt.data||[];
+}
+function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==p));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.page));
+function dateOf(s){return new Date(s).toLocaleDateString('en-CA')}
+function todayFood(){return foodlogs.filter(x=>dateOf(x.logged_at)===today())}
+function todayWorkout(){return workoutlogs.filter(x=>dateOf(x.logged_at)===today())}
+async function addFood(){try{if(!household)throw Error('Create or join a household first.');const name=el('fname').value.trim(),cal=Number(el('fcal').value),qty=Number(el('fqty').value||1),serv=el('fserv').value.trim()||'1 serving';if(!name||!Number.isFinite(cal)||cal<0)throw Error('Enter food name and calories.');const {data:food,error:fe}=await sb.from('foods').insert({household_id:household.id,name,calories:cal,serving_size:serv,source:'HomeCal manual entry',created_by:user.id}).select().single();if(fe)throw fe;const {error}=await sb.from('food_logs').insert({user_id:user.id,food_id:food.id,food_name:name,meal_type:el('fmeal').value,serving_size:serv,quantity:qty,calories:Math.round(cal*qty)});if(error)throw error;el('fname').value='';el('fcal').value='';await refreshData();render()}catch(e){alert(e.message)}}
+async function addWorkout(){try{if(!household)throw Error('Create or join a household first.');const name=el('wname').value.trim(),mins=Number(el('wmins').value),cal=Number(el('wcal').value),dist=el('wdist').value.trim();if(!name||!mins||!cal)throw Error('Enter activity, duration and calories.');let found=workouts.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!found){const r=await sb.from('workouts').insert({household_id:household.id,name,activity_type:'Custom',created_by:user.id}).select().single();if(r.error)throw r.error;found=r.data}const {error}=await sb.from('workout_logs').insert({user_id:user.id,workout_id:found.id,activity_name:name,duration_minutes:mins,distance:dist||null,calories_burned:cal});if(error)throw error;await refreshData();render()}catch(e){alert(e.message)}}
+async function addWeight(){try{const weight=Number(el('newweight').value);if(!weight)throw Error('Enter a weight.');const {error}=await sb.from('weight_logs').insert({user_id:user.id,weight});if(error)throw error;const {error:pe}=await sb.from('profiles').update({current_weight:weight}).eq('user_id',user.id);if(pe)throw pe;await refreshData();await loadProfile();render();el('newweight').value=''}catch(e){alert(e.message)}}
+async function loadProfile(){const {data,error}=await sb.from('profiles').select('*').eq('user_id',user.id).single();if(error)throw error;profile=data}
+async function saveProfile(){try{const updates={full_name:el('pname').value.trim(),age:Number(el('page').value)||null,height_inches:Number(el('pheight').value)||null,current_weight:Number(el('pweight').value)||null,starting_weight:Number(el('pstart').value)||null,goal_weight:Number(el('pgoal').value)||null,daily_calorie_goal:Number(el('ptarget').value)||null};const {error}=await sb.from('profiles').update(updates).eq('user_id',user.id);if(error)throw error;await loadProfile();
+ if(updates.current_weight && updates.starting_weight && weights.length===0){
+   const {error:we}=await sb.from('weight_logs').insert({user_id:user.id,weight:updates.starting_weight,notes:'Starting weight'});
+   if(we)throw we;
+ }
+ await refreshData();render();alert('Profile saved.')}catch(e){alert(e.message)}}
+function render(){if(!user)return;const fl=todayFood(),wl=todayWorkout(),fc=fl.reduce((a,x)=>a+(x.calories||0),0),ec=wl.reduce((a,x)=>a+(x.calories_burned||0),0),goal=profile?.daily_calorie_goal||0;el('remaining').textContent=goal?Math.round(goal-fc+ec).toLocaleString():'Set calorie goal';el('foodtotal').textContent=fc;el('exercisetotal').textContent=ec;el('goalval').textContent=goal||'—';el('progressbar').style.width=goal?Math.min(100,fc/goal*100)+'%':'0%';el('weightnow').textContent=(profile?.current_weight??'—')+' lb';el('weightgoal').textContent=(profile?.goal_weight??'—')+' lb';
+ el('todayfood').innerHTML=fl.map(x=>`<div class="listitem"><span>${esc(x.food_name)}<small>${esc(x.meal_type||'')} · ${esc(x.serving_size||'')}</small></span><b class="cal">${x.calories} cal</b></div>`).join('')||'<p class="muted">No food logged yet.</p>';
+ el('todayworkouts').innerHTML=wl.map(x=>`<div class="listitem"><span>${esc(x.activity_name)}<small>${x.duration_minutes||0} min</small></span><b class="cal">+${x.calories_burned} cal</b></div>`).join('')||'<p class="muted">No workouts logged yet.</p>';
+ el('foodlibrary').innerHTML=foods.map(x=>`<div class="listitem"><span>${esc(x.name)}<small>${esc(x.serving_size||'')}</small></span><b class="cal">${x.calories} cal</b></div>`).join('')||'<p class="muted">No shared foods yet.</p>';
+ el('workoutlibrary').innerHTML=workouts.map(x=>`<div class="listitem"><span>${esc(x.name)}<small>${esc(x.activity_type||'Activity')}</small></span></div>`).join('')||'<p class="muted">No shared workouts yet.</p>';
+ el('workouthistory').innerHTML=workoutlogs.slice(0,30).map(x=>`<div class="listitem"><span>${esc(x.activity_name)}<small>${new Date(x.logged_at).toLocaleDateString()} · ${x.duration_minutes||0} min</small></span><b class="cal">${x.calories_burned} cal</b></div>`).join('')||'<p class="muted">No workouts logged.</p>';
+ const vals=weights.slice(-10);el('weightchart').innerHTML=vals.map(x=>`<i title="${x.weight} lb" style="height:${Math.max(10,Math.min(100,30+(x.weight-180)*2))}%"></i>`).join('');el('weighthistory').textContent=vals.map(x=>new Date(x.logged_at).toLocaleDateString()+': '+x.weight+' lb').join(' · ');if(vals.length>1)el('weightchange').textContent=(vals.at(-1).weight-vals[0].weight).toFixed(1)+' lb since first log';
+ el('pname').value=profile?.full_name||'';el('page').value=profile?.age||'';el('pheight').value=profile?.height_inches||'';el('pweight').value=profile?.current_weight||'';el('pstart').value=profile?.starting_weight||'';el('pgoal').value=profile?.goal_weight||'';el('ptarget').value=profile?.daily_calorie_goal||'';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+(async()=>{const {data}=await sb.auth.getSession();if(data.session){user=data.session.user;await boot()}})();
+</script>
+</body></html>
