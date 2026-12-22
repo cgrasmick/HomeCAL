@@ -94,7 +94,8 @@ async function refreshData(){
   household?sb.from('workouts').select('*').eq('household_id',household.id).order('created_at',{ascending:false}):Promise.resolve({data:[]}),
   sb.from('food_logs').select('*').eq('user_id',user.id).order('logged_at',{ascending:false}),
   sb.from('workout_logs').select('*').eq('user_id',user.id).order('logged_at',{ascending:false}),
-  sb.from('weight_logs').select('*').eq('user_id',user.id).order('logged_at',{ascending:true})
+  sb.from('weight_logs').select('*').eq('user_id',user.id).order('logged_at',{ascending:true}),
+  household?sb.from('saved_meals').select('*,meal_items(*)').eq('household_id',household.id).order('created_at',{ascending:false}):Promise.resolve({data:[],error:null})
  ]);
  for(const r of [f,w,fl,wl,wt,rr])if(r.error)throw r.error;
  foods=f.data||[];workouts=w.data||[];foodlogs=fl.data||[];workoutlogs=wl.data||[];weights=wt.data||[];recipes=rr.data||[];
@@ -124,13 +125,18 @@ function render(){if(!user)return;const fl=todayFood(),wl=todayWorkout(),fc=fl.r
  el('pname').value=profile?.full_name||'';el('psex').value=profile?.sex||'';el('pactivity').value=profile?.activity_factor||'1.2';el('page').value=profile?.age||'';el('pheight').value=profile?.height_inches||'';el('pweight').value=profile?.current_weight||'';el('pstart').value=profile?.starting_weight||'';el('pgoal').value=profile?.goal_weight||'';el('ptarget').value=profile?.daily_calorie_goal||'';el('assistantremaining').textContent=goal?Math.round(goal-fc+ec)+' cal':'Set calorie goal';el('recipelist').innerHTML=recipes.map(r=>'<div class="listitem"><span>'+esc(r.name)+'<small>'+((r.meal_items||[]).reduce((a,i)=>a+i.calories,0))+' cal total</small></span><button class="secondary" onclick="logRecipe(\''+r.id+'\')">Log</button></div>').join('')||'<p class="muted">No saved recipes yet.</p>';
 }
 
+let foodSearchResults=[];
 async function searchFoods(){
  const q=el('foodquery').value.trim();if(!q)return;
  el('foodresults').textContent='Searching…';
- try{const r=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=8');const j=await r.json();
- el('foodresults').innerHTML=(j.products||[]).filter(p=>p.product_name).map(p=>{const k=p.nutriments?.['energy-kcal_100g']??p.nutriments?.['energy-kcal']??0;return '<div class="listitem"><span>'+esc(p.product_name)+'<small>'+esc(p.brands||'')+' · '+(k||'No calorie data')+' kcal / 100 g</small></span><button class="secondary" onclick="useFoundFood('+JSON.stringify(p.product_name)+','+Number(k)+','+JSON.stringify(p.serving_size||'100 g')+')">Use</button></div>'}).join('')||'No matches found.';
+ try{
+  const url='https://world.openfoodfacts.org/api/v2/search?search_terms='+encodeURIComponent(q)+'&page_size=12&fields=product_name,brands,nutriments,serving_size';
+  const r=await fetch(url);if(!r.ok)throw Error('Food database returned HTTP '+r.status+'.');
+  const j=await r.json();foodSearchResults=(j.products||[]).filter(p=>p.product_name);
+  el('foodresults').innerHTML=foodSearchResults.map((p,i)=>{const k=Number(p.nutriments?.['energy-kcal_100g']??p.nutriments?.['energy-kcal']??0);return '<div class="listitem"><span>'+esc(p.product_name)+'<small>'+esc(p.brands||'')+' · '+(k||'No calorie data')+' kcal / 100 g</small></span><button class="secondary" onclick="useFoundFoodByIndex('+i+')">Use</button></div>'}).join('')||'No matches found.';
  }catch(e){el('foodresults').textContent='Search unavailable: '+e.message}
 }
+function useFoundFoodByIndex(i){const p=foodSearchResults[i];if(!p)return;const k=Number(p.nutriments?.['energy-kcal_100g']??p.nutriments?.['energy-kcal']??0);useFoundFood(p.product_name,k,p.serving_size||'100 g')}
 function useFoundFood(n,k,s){el('fname').value=n;el('fcal').value=k;el('fserv').value=s;show('food')}
 async function lookupBarcode(code){
  code=String(code||'').replace(/\D/g,'');if(!code)return alert('Enter a barcode.');
